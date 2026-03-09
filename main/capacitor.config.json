@@ -1,0 +1,21 @@
+{
+  "appId": "app.lovable.036bc92d4b5f4103addeca8d0f6d05bc",
+  "appName": "Nyx Gothic AI",
+  "webDir": "dist",
+  "server": {
+    "url": "https://036bc92d-4b5f-4103-adde-ca8d0f6d05bc.lovableproject.com?forceHideBadge=true",
+    "cleartext": true
+  },
+  "android": {
+    "allowMixedContent": true,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": true
+  },
+  "plugins": {
+    "SplashScreen": {
+      "launchAutoHide": true,
+      "backgroundColor": "#0a0a0f",
+      "showSpinner": false
+    }
+  }
+}

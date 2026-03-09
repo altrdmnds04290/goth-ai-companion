@@ -1,0 +1,138 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800;900&family=Share+Tech+Mono&family=Inter:wght@300;400;500;600&display=swap');
+
+@layer base {
+  :root {
+    --background: 240 10% 4%;
+    --foreground: 0 0% 93%;
+
+    --card: 240 8% 8%;
+    --card-foreground: 0 0% 93%;
+
+    --popover: 240 8% 8%;
+    --popover-foreground: 0 0% 93%;
+
+    --primary: 145 80% 45%;
+    --primary-foreground: 240 10% 4%;
+
+    --secondary: 280 70% 50%;
+    --secondary-foreground: 0 0% 95%;
+
+    --muted: 240 6% 14%;
+    --muted-foreground: 240 5% 55%;
+
+    --accent: 280 70% 50%;
+    --accent-foreground: 0 0% 95%;
+
+    --destructive: 0 70% 50%;
+    --destructive-foreground: 0 0% 95%;
+
+    --border: 240 6% 18%;
+    --input: 240 6% 18%;
+    --ring: 145 80% 45%;
+
+    --radius: 0.75rem;
+
+    --sidebar-background: 240 8% 6%;
+    --sidebar-foreground: 0 0% 93%;
+    --sidebar-primary: 145 80% 45%;
+    --sidebar-primary-foreground: 240 10% 4%;
+    --sidebar-accent: 280 70% 50%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 240 6% 18%;
+    --sidebar-ring: 145 80% 45%;
+
+    /* Custom gothic tokens */
+    --neon-green: 145 80% 45%;
+    --neon-purple: 280 70% 50%;
+    --dark-surface: 240 8% 8%;
+    --darker-surface: 240 10% 4%;
+    --glow-green: 0 0% 0% / 0;
+    --glow-purple: 0 0% 0% / 0;
+
+    --font-display: 'Orbitron', sans-serif;
+    --font-mono: 'Share Tech Mono', monospace;
+    --font-body: 'Inter', sans-serif;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: var(--font-body);
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-display);
+  }
+
+  code, pre {
+    font-family: var(--font-mono);
+  }
+}
+
+/* Neon glow effects */
+.glow-green {
+  box-shadow: 0 0 10px hsl(145 80% 45% / 0.3), 0 0 30px hsl(145 80% 45% / 0.15);
+}
+
+.glow-purple {
+  box-shadow: 0 0 10px hsl(280 70% 50% / 0.3), 0 0 30px hsl(280 70% 50% / 0.15);
+}
+
+.glow-text-green {
+  text-shadow: 0 0 10px hsl(145 80% 45% / 0.5), 0 0 30px hsl(145 80% 45% / 0.2);
+}
+
+.glow-text-purple {
+  text-shadow: 0 0 10px hsl(280 70% 50% / 0.5), 0 0 30px hsl(280 70% 50% / 0.2);
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: hsl(240 10% 4%);
+}
+::-webkit-scrollbar-thumb {
+  background: hsl(240 6% 18%);
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: hsl(145 80% 45% / 0.5);
+}
+
+/* Pulse animation for avatar */
+@keyframes pulse-glow {
+  0%, 100% { box-shadow: 0 0 15px hsl(145 80% 45% / 0.4), 0 0 40px hsl(280 70% 50% / 0.2); }
+  50% { box-shadow: 0 0 25px hsl(145 80% 45% / 0.6), 0 0 60px hsl(280 70% 50% / 0.3); }
+}
+
+.avatar-pulse {
+  animation: pulse-glow 3s ease-in-out infinite;
+}
+
+/* Gradient border */
+.gradient-border {
+  position: relative;
+}
+.gradient-border::before {
+  content: '';
+  position: absolute;
+  inset: -1px;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(135deg, hsl(145 80% 45%), hsl(280 70% 50%));
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+}
